@@ -28,8 +28,15 @@ npm run preview    # 빌드 결과 확인: http://localhost:4173/helper/
 ## 배포 (GitHub Pages)
 
 `.github/workflows/deploy.yml`이 `main` 브랜치 푸시 때 빌드해 Pages에 올린다.
-저장소 **Settings → Pages → Source**를 **GitHub Actions**로 한 번 설정해야 한다.
 배포 주소: `https://<사용자명>.github.io/helper/`
+
+**처음 한 번만 설정**: 저장소 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 선택한다.
+
+> ⚠️ **"Deploy from a branch"를 고르면 안 된다.** 이 앱은 빌드(`npm run build`)를 거쳐야 하는데,
+> 브랜치 방식은 빌드 전 원본 파일을 그대로 올려서 사이트가 빈 화면으로 나온다.
+> 빈 화면이 보이면 Source 설정부터 확인한다.
+
+배포 다시 돌리기: **Actions** 탭 → "Deploy to GitHub Pages" → **Run workflow**(수동 실행) 또는 실패한 실행의 **Re-run failed jobs**.
 
 ## 구조
 
