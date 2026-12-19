@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f3d6e" />
+    <meta name="description" content="LLM 기반 개인 비서 — 코딩·질문·자료 조사" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>Helper</title>
+  </head>
+  <body>
+    <div id="app">
+      <aside id="sidebar">
+        <div class="side-head">
+          <span class="brand"><img src="icon.svg" alt="" width="24" height="24" /> Helper</span>
+          <button id="close-side" class="icon-btn only-mobile" type="button" aria-label="목록 닫기">✕</button>
+        </div>
+        <button id="new-chat" class="primary wide" type="button">＋ 새 대화</button>
+        <input id="search" type="search" placeholder="대화 검색" aria-label="대화 검색" />
+        <nav id="conv-list" aria-label="대화 목록"></nav>
+        <button id="open-settings" class="wide" type="button">⚙️ 설정</button>
+      </aside>
+
+      <main id="main">
+        <header id="topbar">
+          <button id="open-side" class="icon-btn only-mobile" type="button" aria-label="목록 열기">☰</button>
+          <div id="conv-title">새 대화</div>
+          <div id="conv-meta"></div>
+          <button id="export" class="icon-btn" type="button" title="Markdown으로 내보내기" aria-label="내보내기">⤓</button>
+        </header>
+
+        <section id="messages" aria-live="polite"></section>
+
+        <div id="options" aria-label="새 대화 옵션">
+          <label>모드
+            <select id="opt-mode">
+              <option value="general">일반</option>
+              <option value="coding">코딩</option>
+              <option value="research">리서치</option>
+            </select>
+          </label>
+          <label>모델
+            <select id="opt-model">
+              <option value="claude-opus-5-5">Opus 5.5 (고성능)</option>
+              <option value="claude-sonnet-5-5">Sonnet 5.5 (균형)</option>
+              <option value="claude-haiku-5-5">Haiku 5.5 (빠름·저렴)</option>
+            </select>
+          </label>
+          <label class="check"><input id="opt-web" type="checkbox" /> 웹 검색</label>
+          <span class="hint">대화를 시작하면 이 옵션은 고정됩니다</span>
+        </div>
+
+        <form id="composer">
+          <div id="attach-list"></div>
+          <div class="row">
+            <label class="icon-btn" title="파일 첨부 (PDF·텍스트·코드·이미지)">
+              📎<input id="file" type="file" multiple hidden
+                accept=".pdf,.txt,.md,.csv,.json,.yaml,.yml,.xml,.html,.js,.ts,.tsx,.jsx,.py,.java,.kt,.c,.cpp,.h,.cs,.go,.rs,.rb,.php,.swift,.sh,.sql,.log,image/*" />
+            </label>
+            <textarea id="input" rows="1" placeholder="무엇이든 물어보세요…" title="Enter 전송 · Shift+Enter 줄바꿈"></textarea>
+            <button id="send" class="primary" type="submit">전송</button>
+            <button id="stop" type="button" hidden>중단</button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <dialog id="settings">
+      <form method="dialog" id="settings-form">
+        <h2>설정</h2>
+        <label>Anthropic API 키
+          <input id="set-key" type="password" autocomplete="off" placeholder="sk-ant-..." />
+        </label>
+        <p class="note">
+          키는 이 기기 브라우저(localStorage)에만 저장되고 Anthropic API로만 전송됩니다.
+          공용 PC에서는 사용 후 키를 지워 주세요. 키는
+          <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Claude Console</a>에서 발급합니다.
+        </p>
+        <label>기본 모델
+          <select id="set-model">
+            <option value="claude-opus-5-5">Opus 5.5 (고성능)</option>
+            <option value="claude-sonnet-5-5">Sonnet 5.5 (균형)</option>
+            <option value="claude-haiku-5-5">Haiku 5.5 (빠름·저렴)</option>
+          </select>
+        </label>
+        <label>사고 깊이 (effort)
+          <select id="set-effort">
+            <option value="auto">자동 (모드별)</option>
+            <option value="low">낮음 — 빠름</option>
+            <option value="medium">보통</option>
+            <option value="high">높음</option>
+            <option value="xhigh">매우 높음 — 느림·비쌈</option>
+          </select>
+        </label>
+        <label class="check"><input id="set-web" type="checkbox" /> 새 대화에서 웹 검색 기본 사용</label>
+        <div class="dialog-actions">
+          <button id="clear-key" type="button">키 지우기</button>
+          <span class="spacer"></span>
+          <button value="cancel" type="submit" formnovalidate>취소</button>
+          <button id="save-settings" value="save" class="primary" type="submit">저장</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
