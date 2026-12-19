@@ -53,6 +53,8 @@ export const defaultSettings: Settings = {
   effort: "auto",
   webSearch: true,
   mode: "general",
+  ollamaUrl: "http://localhost:11434",
+  numCtx: 16384,
 };
 
 export function loadSettings(): Settings {

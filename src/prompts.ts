@@ -39,15 +39,19 @@ const MODE_PROMPT: Record<Mode, string> = {
 - 결론이 갈리거나 자료가 부족하면 그 한계를 마지막에 명시합니다.`,
 };
 
+const LOCAL = `
+- 당신은 사용자의 컴퓨터에서 직접 실행되는 로컬 모델입니다. 인터넷 검색을 할 수 없으므로, 최신 정보나 정확한 수치·규정 조항은 틀릴 수 있다고 밝히고 원문 확인을 권합니다.
+- 첨부 문서는 <document title="..."> 태그 안에 있고, 페이지는 [p.N]으로 표시되어 있습니다. 문서를 근거로 답할 때는 (문서명 p.N) 형식으로 위치를 밝힙니다.`;
+
 /** 대화 생성 시 한 번만 만들어 대화에 고정 저장한다 (중간에 바뀌면 캐시·thinking이 깨짐). */
-export function buildSystemPrompt(mode: Mode, webSearch: boolean, now = new Date()): string {
+export function buildSystemPrompt(mode: Mode, webSearch: boolean, local = false, now = new Date()): string {
   const date = now.toLocaleDateString("ko-KR", {
     year: "numeric",
     month: "long",
     day: "numeric",
     weekday: "long",
   });
-  return `${COMMON}${webSearch ? WEB : ""}${MODE_PROMPT[mode]}
+  return `${COMMON}${local ? LOCAL : webSearch ? WEB : ""}${MODE_PROMPT[mode]}
 
 대화 시작 날짜: ${date}`;
 }

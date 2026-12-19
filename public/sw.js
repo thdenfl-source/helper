@@ -1,5 +1,5 @@
 // Helper 서비스 워커: 앱 화면(같은 출처 GET)만 캐시한다. API 요청은 건드리지 않는다.
-const CACHE = "helper-v1";
+const CACHE = "helper-v2";
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => {

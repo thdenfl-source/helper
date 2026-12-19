@@ -42,13 +42,9 @@
             </select>
           </label>
           <label>모델
-            <select id="opt-model">
-              <option value="claude-opus-5-5">Opus 5.5 (고성능)</option>
-              <option value="claude-sonnet-5-5">Sonnet 5.5 (균형)</option>
-              <option value="claude-haiku-5-5">Haiku 5.5 (빠름·저렴)</option>
-            </select>
+            <select id="opt-model"></select>
           </label>
-          <label class="check"><input id="opt-web" type="checkbox" /> 웹 검색</label>
+          <label class="check" id="opt-web-label"><input id="opt-web" type="checkbox" /> 웹 검색</label>
           <span class="hint">대화를 시작하면 이 옵션은 고정됩니다</span>
         </div>
 
@@ -79,11 +75,7 @@
           <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Claude Console</a>에서 발급합니다.
         </p>
         <label>기본 모델
-          <select id="set-model">
-            <option value="claude-opus-5-5">Opus 5.5 (고성능)</option>
-            <option value="claude-sonnet-5-5">Sonnet 5.5 (균형)</option>
-            <option value="claude-haiku-5-5">Haiku 5.5 (빠름·저렴)</option>
-          </select>
+          <select id="set-model"></select>
         </label>
         <label>사고 깊이 (effort)
           <select id="set-effort">
@@ -95,6 +87,24 @@
           </select>
         </label>
         <label class="check"><input id="set-web" type="checkbox" /> 새 대화에서 웹 검색 기본 사용</label>
+        <fieldset>
+          <legend>🖥 로컬 모델 (Ollama)</legend>
+          <label>Ollama 주소
+            <input id="set-ollama" type="url" placeholder="http://localhost:11434" />
+          </label>
+          <label>컨텍스트 길이 (한 번에 읽는 분량)
+            <select id="set-ctx">
+              <option value="8192">8K — 가벼움</option>
+              <option value="16384">16K — 16GB 맥 권장</option>
+              <option value="32768">32K — 긴 문서용, 메모리 많이 씀</option>
+            </select>
+          </label>
+          <div class="row-inline">
+            <button id="check-ollama" type="button">연결 확인</button>
+            <span id="ollama-status" class="note"></span>
+          </div>
+          <p class="note">맥에서 Ollama 앱을 실행해 두면 질문과 문서가 기기 밖으로 나가지 않습니다. 웹 검색은 쓸 수 없습니다.</p>
+        </fieldset>
         <div class="dialog-actions">
           <button id="clear-key" type="button">키 지우기</button>
           <span class="spacer"></span>
